@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -84,7 +84,7 @@ function Photo({ src, alt, t, className }: { src: string | null; alt: string; t:
   );
 }
 
-export default function BoutiquePubliquePage() {
+function BoutiqueContenu() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
 
@@ -502,5 +502,13 @@ export default function BoutiquePubliquePage() {
         💬
       </motion.a>
     </main>
+  );
+}
+
+export default function BoutiquePubliquePage() {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-creme" />}>
+      <BoutiqueContenu />
+    </Suspense>
   );
 }
