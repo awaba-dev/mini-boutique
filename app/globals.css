@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Polices */
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-instrument);
+  --font-elegance: var(--font-cormorant);
+  --font-mono: var(--font-spacemono);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Palette Nafa */
+  --color-creme: #f7f1eb;
+  --color-ivoire: #fbf8f4;
+  --color-espresso: #2b1e1a;
+  --color-taupe: #8c7b70;
+  --color-rosegold: #b76e79;
+  --color-poudre: #e8c4c0;
+  --color-lilas: #c9b8e8;
+
+  /* Animation du bandeau qui défile */
+  --animate-defile: defile 30s linear infinite;
+  @keyframes defile {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-creme);
+  color: var(--color-espresso);
+  font-family: var(--font-manrope), sans-serif;
 }
