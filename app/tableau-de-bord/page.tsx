@@ -205,7 +205,14 @@ export default function TableauDeBordPage() {
               📱 WhatsApp : <strong>+{boutique.whatsapp}</strong>
             </p>
             <p className="text-gray-700">
-              🔗 Ton futur lien : <strong>/boutique/{boutique.slug}</strong>
+              🔗 Ta boutique :{" "}
+              <a
+                href={"/boutique/" + boutique.slug}
+                target="_blank"
+                className="text-green-700 font-semibold underline"
+              >
+                /boutique/{boutique.slug}
+              </a>
             </p>
 
             <Produits boutiqueId={boutique.id} />
